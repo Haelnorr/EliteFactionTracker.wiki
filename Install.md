@@ -23,6 +23,6 @@ Once running in the virtual environment, run `pip3 install -r EliteFactionTracke
 ### Setting up the Tracker and Dashboard to run in the background
 After the initial install, EDFT will be ready to run on your machine. As you saw from step 4 in the previous section, the tracker runs and will start listening for updates from EDDN. However, if you end the process, it will no longer be listening.  
 The solution to this is using **systemd**.  
-With systemd we can create two new services for the tracker and tell the system to start them up on system startup.  
+With systemd we can create two new services for the tracker and dashboard and tell the system to start them up on system startup.  
 
 1. Navigate to _service file directory_
