@@ -1,9 +1,9 @@
 # Installation (This guide is a work in progress)
 To deploy EliteFactionTracker for your own uses, you will need to host it on a server.  
-Currently, this guide only covers deployment on Linux servers. If you are able to write a guide for other platforms, please consider contributing here.  
+Currently, this guide only covers deployment on Linux Ubuntu servers. If you are able to write a guide for other platforms, please consider contributing here.  
 
 
-## Installation on Linux Machines
+## Installation on Ubuntu (Linux) Machines
 **This guide assumes you have some experience with setting up Linux machines and unix command lines.**  
 
 ### Initial Install
