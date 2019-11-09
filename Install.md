@@ -29,7 +29,7 @@ Run `flask db upgrade` to generate the database for the dashboard.
 6. Exit the virtual environment context using `deactivate`
 
 
-### Setting up Nginx for the dashboard
+### Setting up Nginx for the dashboard (CURRENTLY THERE ARE ISSUES WITH THIS)
 To run the dashboard, you will need to set up a webserver to operate the flask app.  
 This guide will use Nginx.  
 1. Install Nginx on your server. `sudo apt install nginx`
