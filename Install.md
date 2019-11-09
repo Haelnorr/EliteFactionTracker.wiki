@@ -20,9 +20,33 @@ Once running in the virtual environment, run `pip3 install -r EliteFactionTracke
 4. Once that is complete, you will see it starts up the EDDN Listener and Parser. At this point, end the process and you can move on to the rest of the setup.
 
 
+### Setting up Nginx for the dashboard
+To run the dashboard, you will need to set up a webserver to operate the flask app.  
+This guide will use Nginx.  
+1. Install Nginx on your server. `sudo apt install nginx`
+2. Next, tell the firewall to allow Nginx to serve requests to the end user:
+`sudo ufw app list` lists the available apps to allow.  
+Use `sudo ufw allow 'Nginx HTTP'` to allow Nginx to operate on port 80. You can check the status with `sudo ufw status`
+3. Make Nginx launch at startup with `systemctl enable nginx`
+4. Navigate to `/etc/nginx/sites-available`
+Copy the site settings file using `cp /home/user/edft/EliteFactionTracker/flask_settings .`
+Enable the site with `sudo ln -s /etc/nginx/sites-available/flask_settings /etc/nginx/sites-enabled`
+5. Restart Nginx. `sudo systemctl restart nginx`
+
+
 ### Setting up the Tracker and Dashboard to run in the background
-After the initial install, EDFT will be ready to run on your machine. As you saw from step 4 in the previous section, the tracker runs and will start listening for updates from EDDN. However, if you end the process, it will no longer be listening.  
+After the initial install, EDFT will be ready to run on your machine. As you saw from step 4 in the first section, the tracker runs and will start listening for updates from EDDN. However, if you end the process, it will no longer be listening.  
 The solution to this is using **systemd**.  
 With systemd we can create two new services for the tracker and dashboard and tell the system to start them up on system startup.  
 
-1. Navigate to _service file directory_
+1. Navigate to `/etc/systemd/system/`  
+Using `cp /home/user/edft/EliteFactionTracker/tracker.service .` you will copy the service file for the tracker.  
+Edit the paths and the user to match your system.  
+Repeat the process for the file `dashboard.service`  
+
+2. Test that services work.  
+Using `sudo systemctl start tracker` and `sudo systemctl status tracker` you will be able to see if the service was installed correctly and can run. Do the same for the dashboard service.
+
+3. Use `sudo systemctl enable tracker` and `sudo systemctl enable dashboard` to tell the system to start these services on startup.
+
+4. Reboot the system and check if the two services are running.
