@@ -19,6 +19,9 @@ Once running in the virtual environment, run `pip3 install -r EliteFactionTracke
   
 4. Once that is complete, you will see it starts up the EDDN Listener and Parser. At this point, end the process and you can move on to the rest of the setup.
 
+5. Use `cd EliteFactionTracker` to enter the repo directory.
+Run `flask db upgrade` to generate the database for the dashboard.
+
 
 ### Setting up Nginx for the dashboard
 To run the dashboard, you will need to set up a webserver to operate the flask app.  
