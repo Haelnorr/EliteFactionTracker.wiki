@@ -8,7 +8,7 @@ Currently, this guide only covers deployment on Linux servers. If you are able t
 
 ### Initial Install
 1. To get started with EliteFactionTracker, create a directory where the tool will live in your users home directory.  
-e.g. `/home/user/edft`  
+e.g. `/home/<youruser>/edft`  
 Once inside the directory, clone the github repo using `git clone https://github.com/Haelnorr/EliteFactionTracker`  
   
 2. The next step is to setup a virtual environment for EDFT to use. 
@@ -38,7 +38,7 @@ This guide will use Nginx.
 Use `sudo ufw allow 'Nginx HTTP'` to allow Nginx to operate on port 80. You can check the status with `sudo ufw status`
 3. Make Nginx launch at startup with `systemctl enable nginx`
 4. Navigate to `/etc/nginx/sites-available`
-Copy the site settings file using `cp /home/user/edft/EliteFactionTracker/flask_settings .`
+Copy the site settings file using `sudo cp /home/<youruser>/edft/EliteFactionTracker/flask_settings .`
 Enable the site with `sudo ln -s /etc/nginx/sites-available/flask_settings /etc/nginx/sites-enabled`
 5. Restart Nginx. `sudo systemctl restart nginx`
 
@@ -49,7 +49,7 @@ The solution to this is using **systemd**.
 With systemd we can create two new services for the tracker and dashboard and tell the system to start them up on system startup.  
 
 1. Navigate to `/etc/systemd/system/`  
-Using `cp /home/user/edft/EliteFactionTracker/tracker.service .` you will copy the service file for the tracker.  
+Using `sudo cp /home/<youruser>/edft/EliteFactionTracker/tracker.service .` you will copy the service file for the tracker.  
 Edit the paths and the user to match your system.  
 Repeat the process for the file `dashboard.service`  
 
