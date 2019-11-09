@@ -26,6 +26,8 @@ Once running in the virtual environment, run `pip3 install -r EliteFactionTracke
 5. Use `cd EliteFactionTracker` to enter the repo directory.
 Run `flask db upgrade` to generate the database for the dashboard.
 
+6. Exit the virtual environment context using `deactivate`
+
 
 ### Setting up Nginx for the dashboard
 To run the dashboard, you will need to set up a webserver to operate the flask app.  
