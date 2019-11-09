@@ -11,8 +11,10 @@ Currently, this guide only covers deployment on Linux servers. If you are able t
 e.g. `/home/user/edft`  
 Once inside the directory, clone the github repo using `git clone https://github.com/Haelnorr/EliteFactionTracker`  
   
-2. The next step is to setup a virtual environment for EDFT to use.  
-Install python3-venv with `sudo apt-get install python3-venv`  
+2. The next step is to setup a virtual environment for EDFT to use. 
+First, make sure the apt packaging system is updated: `sudo apt update`  
+Now, install the python packages needed: `sudo apt install python3-pip python3-dev build-essential libssl-dev libffi-dev python3-setuptools`  
+Install python3-venv with `sudo apt install python3-venv`  
 Make sure you are in the folder you created in step 1, and do `python3 -m venv venv`  
 Then, do `source venv/bin/activate` to activate the virtual environment.  
 Once running in the virtual environment, run `pip3 install -r EliteFactionTracker/requirements.txt` to install the python packages required for EDFT to work.  
