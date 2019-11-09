@@ -36,7 +36,7 @@ This guide will use Nginx.
 2. Next, tell the firewall to allow Nginx to serve requests to the end user:
 `sudo ufw app list` lists the available apps to allow.  
 Use `sudo ufw allow 'Nginx HTTP'` to allow Nginx to operate on port 80. You can check the status with `sudo ufw status`
-3. Make Nginx launch at startup with `systemctl enable nginx`
+3. Make Nginx launch at startup with `sudo systemctl enable nginx`
 4. Navigate to `/etc/nginx/sites-available`
 Copy the site settings file using `sudo cp /home/<youruser>/edft/EliteFactionTracker/flask_settings .`
 Edit the file and change the paths and the user to match your system.  
