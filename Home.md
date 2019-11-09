@@ -3,7 +3,7 @@ Here you will find information on how to deploy and use the tool for your own pu
 
 ##### NOTE: EliteFactionTracker is still in development, so there are still some missing features and existing features are subject to change.
 
-Install
+[Install](wiki/Install)
 
 Setup
 
