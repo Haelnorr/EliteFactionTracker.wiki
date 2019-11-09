@@ -55,9 +55,11 @@ Using `sudo cp /home/<youruser>/edft/EliteFactionTracker/tracker.service .` you 
 Edit the file and change the paths and the user to match your system.  
 Repeat the process for the file `dashboard.service`  
 
-2. Test that services work.  
+2. Reload systemd with `sudo systemctl daemon-reload`
+
+3. Test that services work.  
 Using `sudo systemctl start tracker` and `sudo systemctl status tracker` you will be able to see if the service was installed correctly and can run. Do the same for the dashboard service.
 
-3. Use `sudo systemctl enable tracker` and `sudo systemctl enable dashboard` to tell the system to start these services on startup.
+4. Use `sudo systemctl enable tracker` and `sudo systemctl enable dashboard` to tell the system to start these services on startup.
 
-4. Reboot the system and check if the two services are running.
+5. Reboot the system and check if the two services are running.
