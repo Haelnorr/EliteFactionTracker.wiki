@@ -1,4 +1,4 @@
-# Installation (This guide is a work in progress)
+# Installation
 To deploy EliteFactionTracker for your own uses, you will need to host it on a server.  
 Currently, this guide only covers deployment on Linux Ubuntu servers. If you are able to write a guide for other platforms, please consider contributing here.  
 
@@ -63,3 +63,5 @@ Using `sudo systemctl start tracker` and `sudo systemctl status tracker` you wil
 4. Use `sudo systemctl enable tracker` and `sudo systemctl enable dashboard` to tell the system to start these services on startup.
 
 5. Reboot the system and check if the two services are running.
+
+You should now be finished the install. If you visit the IP of your server in a browser you should be presented with the dashboard. If you are, you are ready to move onto the next stage: Using the dashboard
