@@ -29,7 +29,7 @@ Run `flask db upgrade` to generate the database for the dashboard.
 6. Exit the virtual environment context using `deactivate`
 
 
-### Setting up Nginx for the dashboard (CURRENTLY THERE ARE ISSUES WITH THIS)
+### Setting up Nginx for the dashboard
 To run the dashboard, you will need to set up a webserver to operate the flask app.  
 This guide will use Nginx.  
 1. Install Nginx on your server. `sudo apt install nginx`
@@ -39,7 +39,9 @@ Use `sudo ufw allow 'Nginx HTTP'` to allow Nginx to operate on port 80. You can 
 3. Make Nginx launch at startup with `systemctl enable nginx`
 4. Navigate to `/etc/nginx/sites-available`
 Copy the site settings file using `sudo cp /home/<youruser>/edft/EliteFactionTracker/flask_settings .`
+Edit the file and change the paths and the user to match your system.  
 Enable the site with `sudo ln -s /etc/nginx/sites-available/flask_settings /etc/nginx/sites-enabled`
+5. Delete the default site block: `sudo rm /etc/nginx/sites-enabled/default`
 5. Restart Nginx. `sudo systemctl restart nginx`
 
 
@@ -50,7 +52,7 @@ With systemd we can create two new services for the tracker and dashboard and te
 
 1. Navigate to `/etc/systemd/system/`  
 Using `sudo cp /home/<youruser>/edft/EliteFactionTracker/tracker.service .` you will copy the service file for the tracker.  
-Edit the paths and the user to match your system.  
+Edit the file and change the paths and the user to match your system.  
 Repeat the process for the file `dashboard.service`  
 
 2. Test that services work.  
